@@ -1,0 +1,23 @@
+Aluno: Pedro César Padre Lima
+Data: 26/10/2026
+Documentação: https://docs.docker.com/get-started/tutorials/run-an-app/
+
+1. docker pull docker/welcome-to-docker
+2. docker run -d --name welcome -p 8083:80 docker/welcome-to-docker
+3. docker rm --force welcome
+4. git clone https://github.com/docker/getting-started-todo-app .\02-task-final
+5. rm -rf .git
+Etapas B e C — Compose e imagem própria
+6.. cd .\02-task-final
+7. docker info
+8. docker compose up --build -d
+9. docker compose ps
+10. docker rm --force todo
+10. docker build -t PCLima/getting-started-todo-app .
+11. docker run -d --name todo -p 8083:3000 PCLima/getting-started-todo-app
+Etapa D — Docker Hub
+12. docker login
+13. docker tag PCLima/getting-started-todo-app pclima/getting-started-todo-app
+14. docker push pclima/getting-started-todo-app
+15. docker rm --force todo
+16. docker compose down --volumes
