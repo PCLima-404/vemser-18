@@ -11,6 +11,10 @@ public class Personagem {
     }
 
     public void receberDano(int dano) {
+        if (dano < 0) {
+            System.out.println("Dano inválido: " + dano + ". O valor não pode ser negativo.");
+            return;
+        }
         vida = vida - dano;
         if (vida <= 0) {
             vida = 0;
