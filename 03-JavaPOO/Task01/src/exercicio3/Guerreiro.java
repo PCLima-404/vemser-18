@@ -10,6 +10,10 @@ public class Guerreiro extends Personagem {
 
     @Override
     public void receberDano(int dano) {
+        if (dano < 0) {
+            super.receberDano(dano);
+            return;
+        }
         int danoFinal = dano - armadura;
         if (danoFinal < 0) {
             danoFinal = 0;

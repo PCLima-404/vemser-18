@@ -38,7 +38,8 @@ public class Main {
         }
 
         System.out.println("\nPORTFÓLIO");
-        for (Imovel imovel : portfolio) {
+        for (int i = 0; i < portfolio.length; i++) {
+            Imovel imovel = portfolio[i];
             System.out.println("Tipo: " + imovel.getClass().getSimpleName());
             System.out.println("Endereço: " + imovel.getEndereco());
             System.out.printf("Área: %.2f m²%n", imovel.getAreaTotal());
