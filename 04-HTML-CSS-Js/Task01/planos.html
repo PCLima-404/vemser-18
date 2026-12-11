@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planos e Coberturas | Plano Cuidar</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header>
+    <div class="barra-acessibilidade" role="group" aria-label="Ferramentas de acessibilidade">
+      <button type="button" id="btn-aumentar">A+<span class="visualmente-oculto"> aumentar fonte</span></button>
+      <button type="button" id="btn-diminuir">A-<span class="visualmente-oculto"> diminuir fonte</span></button>
+      <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+
+    <nav aria-label="Navegação principal">
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="Plano Cuidar - página inicial" width="280" height="60">
+      </a>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="planos.html" aria-current="page">Planos</a></li>
+        <li><a href="contato.html">Cotação</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <div class="cabecalho-pagina">
+      <h1>Planos e coberturas</h1>
+      <p>Conheça as modalidades do Plano Cuidar e os prazos de carência de cada tipo de atendimento. Todos os planos seguem o Rol de Procedimentos da ANS.</p>
+    </div>
+
+    <section aria-labelledby="titulo-modalidades">
+      <h2 id="titulo-modalidades">Modalidades</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Individual</h3>
+          <p>Para uma pessoa. Consultas, exames, internações e urgências em toda a rede credenciada.</p>
+          <ul>
+            <li>Acomodação em enfermaria ou apartamento</li>
+            <li>Telemedicina incluída</li>
+          </ul>
+          <a class="botao botao-secundario card-acao" href="contato.html">Quero uma cotação</a>
+        </article>
+        <article class="card">
+          <h3>Familiar</h3>
+          <p>Para o titular e seus dependentes, como cônjuge e filhos, com valor reduzido por pessoa a partir do segundo beneficiário.</p>
+          <ul>
+            <li>Acompanhamento pediátrico e pré-natal</li>
+            <li>Inclusão de recém-nascidos sem carência nos primeiros 30 dias</li>
+          </ul>
+          <a class="botao botao-secundario card-acao" href="contato.html">Quero uma cotação</a>
+        </article>
+        <article class="card">
+          <h3>Empresarial</h3>
+          <p>Para empresas a partir de 2 vidas, com gestão simplificada e programas de saúde ocupacional.</p>
+          <ul>
+            <li>Carências reduzidas a partir de 30 vidas</li>
+            <li>Relatórios de uso para o RH</li>
+          </ul>
+          <a class="botao botao-secundario card-acao" href="contato.html">Quero uma cotação</a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-carencias">
+      <h2 id="titulo-carencias">Prazos de carência</h2>
+      <p id="explicacao-carencia"><strong>Carência</strong> é o tempo que você precisa esperar, depois de contratar o plano, para poder usar determinado serviço.</p>
+      <div class="tabela-rolagem" tabindex="0" role="region" aria-labelledby="legenda-carencias">
+        <table aria-describedby="explicacao-carencia">
+          <caption id="legenda-carencias">Prazos de carência por tipo de atendimento e modalidade de plano</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tipo de atendimento</th>
+              <th scope="col">Individual</th>
+              <th scope="col">Familiar</th>
+              <th scope="col">Empresarial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Urgência e emergência</th>
+              <td>24 horas</td>
+              <td>24 horas</td>
+              <td>24 horas</td>
+            </tr>
+            <tr>
+              <th scope="row">Consultas médicas</th>
+              <td>30 dias</td>
+              <td>30 dias</td>
+              <td>Sem carência</td>
+            </tr>
+            <tr>
+              <th scope="row">Exames simples</th>
+              <td>30 dias</td>
+              <td>30 dias</td>
+              <td>Sem carência</td>
+            </tr>
+            <tr>
+              <th scope="row">Exames complexos e terapias</th>
+              <td>180 dias</td>
+              <td>180 dias</td>
+              <td>90 dias</td>
+            </tr>
+            <tr>
+              <th scope="row">Internações e cirurgias</th>
+              <td>180 dias</td>
+              <td>180 dias</td>
+              <td>90 dias</td>
+            </tr>
+            <tr>
+              <th scope="row">Partos</th>
+              <td>300 dias</td>
+              <td>300 dias</td>
+              <td>300 dias</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="rodape-conteudo">
+      <section aria-labelledby="rodape-institucional">
+        <h2 id="rodape-institucional">Plano Cuidar</h2>
+        <p>Operadora fictícia de plano de saúde criada para fins de estudo.</p>
+        <p>Registro ANS nº 000000 (fictício)</p>
+      </section>
+      <section aria-labelledby="rodape-canais">
+        <h2 id="rodape-canais">Canais de atendimento</h2>
+        <ul>
+          <li>Central 24h: <strong>0800 123 4567</strong></li>
+          <li>Ouvidoria: <strong>0800 765 4321</strong></li>
+          <li>E-mail: <strong>atendimento@planocuidar.exemplo</strong></li>
+          <li class="destaque-emergencia">Emergência com risco de vida: <strong>ligue 192 (SAMU)</strong></li>
+        </ul>
+      </section>
+    </div>
+    <p class="copyright">&copy; <span id="ano-atual"></span> Plano Cuidar. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

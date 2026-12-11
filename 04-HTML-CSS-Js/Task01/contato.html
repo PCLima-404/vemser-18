@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotação e Atendimento | Plano Cuidar</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header>
+    <div class="barra-acessibilidade" role="group" aria-label="Ferramentas de acessibilidade">
+      <button type="button" id="btn-aumentar">A+<span class="visualmente-oculto"> aumentar fonte</span></button>
+      <button type="button" id="btn-diminuir">A-<span class="visualmente-oculto"> diminuir fonte</span></button>
+      <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+
+    <nav aria-label="Navegação principal">
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="Plano Cuidar - página inicial" width="280" height="60">
+      </a>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="planos.html">Planos</a></li>
+        <li><a href="contato.html" aria-current="page">Cotação</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <div class="cabecalho-pagina">
+      <h1>Cotação e atendimento</h1>
+      <p>Preencha o formulário e retornaremos em até 1 dia útil. Campos marcados com <span aria-hidden="true">*</span><span class="visualmente-oculto">asterisco</span> são obrigatórios.</p>
+    </div>
+
+    <div class="contato-layout">
+      <section aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Formulário de solicitação</h2>
+
+        <div id="resumo-erros" class="resumo-erros" role="alert" tabindex="-1" hidden></div>
+
+        <form id="form-contato" action="#" method="post">
+          <fieldset>
+            <legend>O que você precisa?</legend>
+            <div class="opcao">
+              <input type="radio" id="tipo-cotacao" name="tipo" value="cotacao" required checked>
+              <label for="tipo-cotacao">Cotação de um novo plano</label>
+            </div>
+            <div class="opcao">
+              <input type="radio" id="tipo-atendimento" name="tipo" value="atendimento">
+              <label for="tipo-atendimento">Atendimento para quem já é beneficiário</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Seus dados</legend>
+            <div class="campo">
+              <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+              <input type="text" id="nome" name="nome" autocomplete="name" required aria-required="true" minlength="3" aria-describedby="erro-nome">
+              <p id="erro-nome" class="mensagem-erro" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label for="cpf">CPF <span aria-hidden="true">*</span></label>
+              <input type="text" id="cpf" name="cpf" inputmode="numeric" required aria-required="true"
+                     pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}" maxlength="14" aria-describedby="dica-cpf erro-cpf">
+              <p id="dica-cpf" class="dica">Apenas números ou no formato 000.000.000-00.</p>
+              <p id="erro-cpf" class="mensagem-erro" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label for="nascimento">Data de nascimento <span aria-hidden="true">*</span></label>
+              <input type="date" id="nascimento" name="nascimento" autocomplete="bday" required aria-required="true" aria-describedby="erro-nascimento">
+              <p id="erro-nascimento" class="mensagem-erro" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label for="email">E-mail <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="dica-email erro-email">
+              <p id="dica-email" class="dica">Exemplo: nome@provedor.com.br</p>
+              <p id="erro-email" class="mensagem-erro" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label for="telefone">Telefone com DDD <span aria-hidden="true">*</span></label>
+              <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" required aria-required="true"
+                     pattern="\(?\d{2}\)?\s?9?\d{4}-?\d{4}" aria-describedby="dica-telefone erro-telefone">
+              <p id="dica-telefone" class="dica">Exemplo: (71) 99999-9999</p>
+              <p id="erro-telefone" class="mensagem-erro" hidden></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Modalidade de interesse</legend>
+            <div class="opcao">
+              <input type="radio" id="plano-individual" name="modalidade" value="individual" required>
+              <label for="plano-individual">Individual</label>
+            </div>
+            <div class="opcao">
+              <input type="radio" id="plano-familiar" name="modalidade" value="familiar">
+              <label for="plano-familiar">Familiar</label>
+            </div>
+            <div class="opcao">
+              <input type="radio" id="plano-empresarial" name="modalidade" value="empresarial">
+              <label for="plano-empresarial">Empresarial</label>
+            </div>
+          </fieldset>
+
+          <div class="campo">
+            <label for="vidas">Quantas pessoas serão incluídas?</label>
+            <input type="number" id="vidas" name="vidas" inputmode="numeric" min="1" max="999" value="1" aria-describedby="dica-vidas">
+            <p id="dica-vidas" class="dica">Conte você e seus dependentes, ou o total de funcionários no plano empresarial.</p>
+          </div>
+
+          <div class="campo">
+            <label for="mensagem">Mensagem (opcional)</label>
+            <textarea id="mensagem" name="mensagem" rows="5" maxlength="1000" aria-describedby="dica-mensagem"></textarea>
+            <p id="dica-mensagem" class="dica">Conte o que precisa. Não inclua informações de diagnóstico se não quiser.</p>
+          </div>
+
+          <div class="opcao">
+            <input type="checkbox" id="consentimento" name="consentimento" required aria-required="true">
+            <label for="consentimento">Autorizo o Plano Cuidar a usar meus dados apenas para responder a esta solicitação (LGPD). <span aria-hidden="true">*</span></label>
+          </div>
+
+          <button type="submit" class="botao">Enviar solicitação</button>
+        </form>
+
+        <div id="confirmacao" class="confirmacao" role="status" tabindex="-1" hidden></div>
+      </section>
+
+      <aside class="info-contato" aria-labelledby="titulo-outros-canais">
+        <h2 id="titulo-outros-canais">Prefere falar agora?</h2>
+        <ul>
+          <li>Central 24h<br><strong>0800 123 4567</strong></li>
+          <li>Ouvidoria<br><strong>0800 765 4321</strong></li>
+          <li>E-mail<br><strong>atendimento@planocuidar.exemplo</strong></li>
+        </ul>
+        <p class="info-emergencia">Emergência com risco de vida? <strong>Ligue 192 (SAMU).</strong></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="rodape-conteudo">
+      <section aria-labelledby="rodape-institucional">
+        <h2 id="rodape-institucional">Plano Cuidar</h2>
+        <p>Operadora fictícia de plano de saúde criada para fins de estudo.</p>
+        <p>Registro ANS nº 000000 (fictício)</p>
+      </section>
+      <section aria-labelledby="rodape-canais">
+        <h2 id="rodape-canais">Canais de atendimento</h2>
+        <ul>
+          <li>Central 24h: <strong>0800 123 4567</strong></li>
+          <li>Ouvidoria: <strong>0800 765 4321</strong></li>
+          <li>E-mail: <strong>atendimento@planocuidar.exemplo</strong></li>
+          <li class="destaque-emergencia">Emergência com risco de vida: <strong>ligue 192 (SAMU)</strong></li>
+        </ul>
+      </section>
+    </div>
+    <p class="copyright">&copy; <span id="ano-atual"></span> Plano Cuidar. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

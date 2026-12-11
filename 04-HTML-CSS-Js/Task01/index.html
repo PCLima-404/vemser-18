@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início | Plano Cuidar</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header>
+    <div class="barra-acessibilidade" role="group" aria-label="Ferramentas de acessibilidade">
+      <button type="button" id="btn-aumentar">A+<span class="visualmente-oculto"> aumentar fonte</span></button>
+      <button type="button" id="btn-diminuir">A-<span class="visualmente-oculto"> diminuir fonte</span></button>
+      <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+
+    <nav aria-label="Navegação principal">
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="Plano Cuidar - página inicial" width="280" height="60">
+      </a>
+      <ul>
+        <li><a href="index.html" aria-current="page">Início</a></li>
+        <li><a href="planos.html">Planos</a></li>
+        <li><a href="contato.html">Cotação</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="hero" aria-labelledby="titulo-pagina">
+      <div>
+        <h1 id="titulo-pagina">Cuidar de quem você ama nunca foi tão simples</h1>
+        <p class="hero-subtitulo">O plano de saúde feito para proteger a sua família em todos os momentos.</p>
+        <div class="hero-acoes">
+          <a class="botao" href="planos.html">Conheça os planos <span aria-hidden="true">→</span></a>
+          <a class="botao botao-secundario" href="contato.html">Solicitar cotação</a>
+        </div>
+      </div>
+
+      <div>
+        <figure class="banner">
+          <img id="imagem-banner" src="img/banner-familia.jpg" alt="Família sorridente abraçada em um jardim ensolarado: mãe, pai e um menino pequeno no colo" width="608" height="740">
+          <figcaption>Proteção para toda a família, com atendimento humano e acessível.</figcaption>
+        </figure>
+        <button type="button" id="btn-filtro-imagem" aria-pressed="false">Aplicar filtro de alto contraste na imagem</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-diferenciais">
+      <h2 id="titulo-diferenciais">Por que escolher o Plano Cuidar</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Atendimento 24 horas</h3>
+          <p>Central telefônica e chat disponíveis todos os dias, inclusive feriados, com atendentes treinados em comunicação acessível.</p>
+        </article>
+        <article class="card">
+          <h3>Rede credenciada ampla</h3>
+          <p>Hospitais, laboratórios e clínicas em todo o estado, com informações de acessibilidade física de cada unidade.</p>
+        </article>
+        <article class="card">
+          <h3>Foco em prevenção</h3>
+          <p>Programas de acompanhamento para gestantes, idosos e pessoas com doenças crônicas, sem custo adicional.</p>
+        </article>
+        <article class="card">
+          <h3>Linguagem clara</h3>
+          <p>Contratos e comunicados explicados sem jargões. Quando um termo técnico for necessário, ele vem acompanhado de explicação.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="emergencia" aria-labelledby="titulo-emergencia">
+      <h2 id="titulo-emergencia">Precisa de ajuda agora?</h2>
+      <p><strong>Emergência com risco de vida: ligue 192 (SAMU).</strong></p>
+      <p>Central de atendimento 24 horas: <strong>0800 123 4567</strong></p>
+      <ul class="canais">
+        <li><a class="botao botao-secundario" href="planos.html#titulo-carencias">Consultar prazos de carência</a></li>
+        <li><a class="botao" href="contato.html">Falar com o atendimento</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="rodape-conteudo">
+      <section aria-labelledby="rodape-institucional">
+        <h2 id="rodape-institucional">Plano Cuidar</h2>
+        <p>Operadora fictícia de plano de saúde criada para fins de estudo.</p>
+        <p>Registro ANS nº 000000 (fictício)</p>
+      </section>
+      <section aria-labelledby="rodape-canais">
+        <h2 id="rodape-canais">Canais de atendimento</h2>
+        <ul>
+          <li>Central 24h: <strong>0800 123 4567</strong></li>
+          <li>Ouvidoria: <strong>0800 765 4321</strong></li>
+          <li>E-mail: <strong>atendimento@planocuidar.exemplo</strong></li>
+          <li class="destaque-emergencia">Emergência com risco de vida: <strong>ligue 192 (SAMU)</strong></li>
+        </ul>
+      </section>
+    </div>
+    <p class="copyright">&copy; <span id="ano-atual"></span> Plano Cuidar. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
