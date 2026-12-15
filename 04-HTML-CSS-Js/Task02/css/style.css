@@ -1,0 +1,298 @@
+/*
+  1. Variáveis e temas
+
+  Paleta tirada do emblema:
+  - verde (primária): títulos, menu, filtros e rodapé
+  - terracota (quase oposta ao verde no círculo cromático): só botões de reserva e WhatsApp
+  - amarelo (destaque): só o botão da abertura e detalhes sobre fundo escuro
+  - neutros puxados para o verde, para o conjunto não destoar
+  Texto com contraste mínimo de 4.5:1; bordas e foco, 3:1 (WCAG AA).
+*/
+:root {
+  --cor-primaria: #0f5047;
+  --cor-acao: #a83f1d;
+  --cor-acao-hover: #842f13;
+  --cor-sol: #ffb60f;
+  --cor-destaque: #0a6b5c;
+  --cor-texto: #17302c;
+  --cor-texto-suave: #47605b;
+  --cor-fundo: #f3f7f5;
+  --cor-superficie: #ffffff;
+  --cor-borda: #6a827c;
+  --cor-borda-suave: #d0deda;
+  --cor-texto-invertido: #ffffff;
+  --cor-erro: #a3003f;
+  --cor-foco: #a83f1d;
+  --cor-escura: #0a332d;
+  --fonte-titulo: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --fonte-base: "Atkinson Hyperlegible", system-ui, "Segoe UI", sans-serif;
+  --raio: 6px;
+}
+
+/* Alto contraste (classe ligada pelo JS) */
+.alto-contraste {
+  --cor-primaria: #ffc933;
+  --cor-acao: #7fe8d4;
+  --cor-acao-hover: #b5f5e8;
+  --cor-sol: #ffc933;
+  --cor-destaque: #ffc933;
+  --cor-texto: #ffffff;
+  --cor-texto-suave: #ffffff;
+  --cor-fundo: #000000;
+  --cor-superficie: #000000;
+  --cor-borda: #ffffff;
+  --cor-borda-suave: #ffffff;
+  --cor-texto-invertido: #000000;
+  --cor-erro: #ff9fb8;
+  --cor-foco: #ffffff;
+  --cor-escura: #000000;
+  color-scheme: dark;
+}
+
+/* 2. Base */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-base);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.375rem); color: var(--cor-primaria); }
+h3 { font-size: 1.375rem; }
+p { margin: 0; }
+a { color: var(--cor-primaria); text-underline-offset: 0.2em; }
+img { display: block; width: 100%; height: auto; }
+
+:focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.container { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -6rem;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  color: var(--cor-texto-invertido);
+  background: var(--cor-primaria);
+}
+.skip-link:focus { top: 0.5rem; }
+
+/* 3. Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1.125rem;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--cor-texto-invertido);
+  background: var(--cor-primaria);
+  border: 2px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+.btn:hover { text-decoration: underline; }
+.btn[aria-disabled="true"] { opacity: 0.65; cursor: progress; }
+
+.btn-contorno { color: var(--cor-primaria); background: var(--cor-superficie); }
+.btn[aria-pressed="true"] { color: var(--cor-texto-invertido); background: var(--cor-primaria); }
+.btn-acao { color: var(--cor-texto-invertido); background: var(--cor-acao); border-color: var(--cor-acao); }
+.btn-acao:hover { background: var(--cor-acao-hover); border-color: var(--cor-acao-hover); }
+.btn-sol { color: var(--cor-escura); background: var(--cor-sol); border-color: var(--cor-sol); }
+
+/* 4. Barra de acessibilidade */
+.barra-acessibilidade { --cor-foco: var(--cor-sol); color: #ffffff; background: var(--cor-escura); border-bottom: 1px solid var(--cor-borda-suave); }
+.barra-acessibilidade .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem; padding-block: 0.375rem; }
+.barra-acessibilidade output { min-width: 3.5ch; font-size: 0.9375rem; text-align: center; }
+
+.btn-barra { min-width: 44px; padding: 0.25rem 0.875rem; font-size: 0.9375rem; color: #ffffff; background: transparent; border-color: #ffffff; }
+.btn-barra[aria-pressed="true"] { color: var(--cor-escura); background: var(--cor-sol); border-color: var(--cor-sol); }
+.btn-barra[aria-disabled="true"] { border-style: dashed; opacity: 0.7; cursor: not-allowed; }
+#btn-contraste { margin-left: 0.5rem; }
+
+/* 5. Topo e menu (celular primeiro) */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda-suave);
+}
+.topo-conteudo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding-block: 0.5rem; min-height: 4rem; }
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: auto;
+  font-family: var(--fonte-titulo);
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--cor-primaria);
+  text-decoration: none;
+}
+.logo img { width: 2.75rem; }
+
+.topo nav { order: 1; }
+.btn-menu { padding-inline: 0.75rem; }
+
+.menu-lista {
+  display: none;
+  position: absolute;
+  inset: 100% 0 auto;
+  margin: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  list-style: none;
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda-suave);
+}
+.menu-lista.aberto { display: grid; gap: 0.5rem; }
+.menu-lista a { display: block; padding-block: 0.625rem; font-weight: 700; text-decoration: none; }
+.menu-lista a:hover { text-decoration: underline; }
+
+/* 6. Fotos e abertura */
+.foto { --cor-foco: #ffffff; position: relative; margin: 0; overflow: hidden; background: var(--cor-escura); }
+.foto img { height: 100%; object-fit: cover; }
+.foto figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #ffffff;
+  background: rgb(0 0 0 / 0.78);
+}
+.foto a { color: inherit; }
+.foto :focus-visible { outline-offset: -3px; }
+
+.hero { --cor-foco: #ffffff; position: relative; display: flex; align-items: flex-end; min-height: clamp(30rem, 78vh, 44rem); color: #ffffff; background: var(--cor-escura); }
+.hero-foto { position: absolute; inset: 0; }
+.hero-foto figcaption { z-index: 2; }
+/* A camada escura já está em 72% onde o texto começa (8rem): contraste garantido em qualquer tela e foto */
+.hero-texto {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-block: 8rem 4rem;
+  background: linear-gradient(rgb(5 33 29 / 0), rgb(5 33 29 / 0.72) 8rem, rgb(5 33 29 / 0.94));
+}
+.hero h1 { max-width: 14ch; font-size: clamp(2.375rem, 1.6rem + 3.8vw, 4.25rem); font-weight: 800; letter-spacing: -0.02em; }
+.hero p { max-width: 44ch; margin-block: 1.25rem 1.75rem; font-size: 1.1875rem; }
+.alto-contraste .hero-texto { background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.85) 8rem); }
+
+/* 7. Passeios e cards */
+.secao { padding-block: clamp(3rem, 7vw, 5rem); }
+.secao-intro { max-width: 60ch; margin-top: 0.75rem; color: var(--cor-texto-suave); }
+
+.controles { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 1.75rem; }
+.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.status { min-height: 1.6em; margin-block: 1rem; color: var(--cor-texto-suave); }
+
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-suave);
+  border-radius: var(--raio);
+}
+.card .foto { aspect-ratio: 3 / 2; }
+.card-tempo { padding: 0.625rem 1.25rem; font-size: 0.9375rem; font-weight: 700; color: var(--cor-texto-invertido); background: var(--cor-primaria); }
+.card-corpo { display: flex; flex: 1; flex-direction: column; gap: 0.625rem; padding: 1.25rem; }
+.card-detalhes { font-weight: 700; color: var(--cor-destaque); }
+.card-descricao { flex: 1; color: var(--cor-texto-suave); }
+.card .btn { margin-top: 0.5rem; }
+
+/* 8. Reserva */
+.reserva { background: var(--cor-superficie); border-top: 1px solid var(--cor-borda-suave); }
+.reserva-conteudo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.reserva h2 + p { max-width: 48ch; margin-top: 0.75rem; }
+.previsao { margin-top: 1.5rem; padding: 1.25rem; background: var(--cor-fundo); border: 1px solid var(--cor-borda-suave); border-radius: var(--raio); }
+.previsao strong { display: block; font-family: var(--fonte-titulo); font-size: 1.75rem; line-height: 1.3; color: var(--cor-primaria); }
+
+form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+label { display: block; margin-bottom: 0.375rem; font-weight: 700; }
+input, select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--cor-texto);
+  background: var(--cor-superficie);
+  border: 2px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+/* O erro também aparece em texto, símbolo e borda grossa: não depende só da cor */
+[aria-invalid="true"] { border-color: var(--cor-erro); border-width: 3px; }
+.dica { font-size: 0.9375rem; color: var(--cor-texto-suave); }
+.mensagem-erro { font-weight: 700; color: var(--cor-erro); }
+.mensagem-erro:not(:empty)::before { content: "⚠ " / ""; }
+.confirmacao { padding: 1rem; border: 2px solid var(--cor-primaria); border-radius: var(--raio); }
+
+/* 9. Rodapé */
+.rodape { --cor-foco: #ffffff; padding-block: 2rem; font-size: 0.9375rem; color: #ffffff; background: var(--cor-escura); border-top: 4px solid var(--cor-sol); }
+.rodape a { color: inherit; }
+
+/* 10. Celulares bem estreitos */
+@media (max-width: 26rem) {
+  .container { padding-inline: 1rem; }
+  .topo-conteudo { gap: 0.5rem; }
+  .topo .btn { padding-inline: 0.5rem; font-size: 0.9375rem; }
+  .logo { gap: 0.375rem; font-size: 1.125rem; }
+  .logo img { width: 2rem; }
+}
+
+/* 11. Telas maiores */
+@media (min-width: 40rem) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campo-largo, form > .dica { grid-column: 1 / -1; }
+}
+
+@media (min-width: 52rem) {
+  .topo nav { order: 0; }
+  .btn-menu { display: none; }
+  .menu-lista { display: flex; position: static; align-items: center; gap: 1.5rem; margin-right: 0.75rem; padding: 0; border: 0; }
+  .reserva-conteudo { grid-template-columns: 2fr 3fr; gap: 4rem; }
+}
+
+@media (min-width: 64rem) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 12. Quem pede menos movimento no sistema */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
