@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Passeios guiados na Chapada Diamantina com previsão do tempo em cada destino e solicitação de reserva.">
+  <title>Mirante | Passeios na Chapada Diamantina</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/passeios.js" defer></script>
+  <script src="js/apis.js" defer></script>
+  <script src="js/acessibilidade.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <section class="barra-acessibilidade" aria-label="Ferramentas de acessibilidade">
+    <div class="container">
+      <button type="button" id="btn-diminuir" class="btn btn-barra">A-<span class="visualmente-oculto"> diminuir fonte</span></button>
+      <output id="tamanho-fonte">100%</output>
+      <button type="button" id="btn-aumentar" class="btn btn-barra">A+<span class="visualmente-oculto"> aumentar fonte</span></button>
+      <button type="button" id="btn-contraste" class="btn btn-barra" aria-pressed="false">Alto contraste</button>
+    </div>
+  </section>
+
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="index.html" class="logo" aria-label="Mirante, página inicial">
+        <img src="img/logo.png" alt="" width="44" height="44">
+        Mirante
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <button type="button" id="btn-menu" class="btn btn-contorno btn-menu" aria-expanded="false" aria-controls="menu-lista">Menu</button>
+        <ul id="menu-lista" class="menu-lista">
+          <li><a href="#passeios">Passeios</a></li>
+          <li><a href="#reserva">Reserva</a></li>
+        </ul>
+      </nav>
+
+      <!-- Para definir o número da agência: wa.me/55 + DDD + número, antes do "?" -->
+      <a class="btn btn-acao" href="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site%20Mirante%20e%20quero%20tirar%20uma%20d%C3%BAvida%20sobre%20os%20passeios." target="_blank" rel="noopener noreferrer">
+        WhatsApp<span class="visualmente-oculto"> (abre em nova aba)</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" tabindex="-1">
+    <section class="hero" aria-labelledby="titulo-pagina">
+      <!-- Foto carregada pelo js/script.js -->
+      <figure id="foto-hero" class="foto hero-foto"></figure>
+      <div class="hero-texto">
+        <div class="container">
+          <h1 id="titulo-pagina">Escolha o passeio olhando para o céu</h1>
+          <p>Seis roteiros guiados na Chapada Diamantina, com o tempo de cada lugar antes de você reservar.</p>
+          <a class="btn btn-sol" href="#passeios">Ver passeios</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="passeios" class="container secao" aria-labelledby="titulo-passeios">
+      <h2 id="titulo-passeios">Passeios</h2>
+      <p class="secao-intro">O tempo mostrado em cada card é o de agora, na localidade de cada passeio.</p>
+
+      <div class="controles">
+        <div class="filtros" role="group" aria-label="Filtrar por esforço">
+          <button type="button" class="btn btn-contorno" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="btn btn-contorno" data-filtro="leve" aria-pressed="false">Leve</button>
+          <button type="button" class="btn btn-contorno" data-filtro="moderado" aria-pressed="false">Moderado</button>
+          <button type="button" class="btn btn-contorno" data-filtro="intenso" aria-pressed="false">Intenso</button>
+        </div>
+        <button type="button" id="btn-atualizar" class="btn btn-contorno">Atualizar tempo</button>
+      </div>
+
+      <p id="status-passeios" class="status" role="status"></p>
+      <noscript><p>Ative o JavaScript do navegador para ver os passeios.</p></noscript>
+
+      <!-- Cards criados pelo js/script.js -->
+      <div id="lista-passeios" class="cards"></div>
+    </section>
+
+    <section id="reserva" class="reserva secao" aria-labelledby="titulo-reserva">
+      <div class="container reserva-conteudo">
+        <div>
+          <h2 id="titulo-reserva">Solicitação de reserva</h2>
+          <p>Preencha seus dados e escolha o passeio. Ao digitar o CEP, a cidade é preenchida sozinha.</p>
+          <div id="previsao" class="previsao" role="status"></div>
+        </div>
+
+        <form id="form-reserva" novalidate>
+          <p class="dica">Todos os campos são obrigatórios.</p>
+
+          <div class="campo-largo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" required minlength="3" autocomplete="name" aria-describedby="erro-nome">
+            <p class="mensagem-erro" id="erro-nome"></p>
+          </div>
+
+          <div class="campo-largo">
+            <label for="passeio">Passeio</label>
+            <select id="passeio" name="passeio" required aria-describedby="erro-passeio">
+              <option value="">Selecione um passeio</option>
+            </select>
+            <p class="mensagem-erro" id="erro-passeio"></p>
+          </div>
+
+          <div>
+            <label for="data">Data</label>
+            <input type="date" id="data" name="data" required aria-describedby="erro-data">
+            <p class="mensagem-erro" id="erro-data"></p>
+          </div>
+
+          <div>
+            <label for="pessoas">Pessoas (até 10)</label>
+            <input type="number" id="pessoas" name="pessoas" required min="1" max="10" value="2" inputmode="numeric" aria-describedby="erro-pessoas">
+            <p class="mensagem-erro" id="erro-pessoas"></p>
+          </div>
+
+          <div>
+            <label for="cep">Seu CEP</label>
+            <input type="text" id="cep" name="cep" required pattern="\d{5}-\d{3}" maxlength="9" inputmode="numeric" autocomplete="postal-code" aria-describedby="dica-cep erro-cep">
+            <p class="dica" id="dica-cep" role="status">Preenche a cidade sozinho.</p>
+            <p class="mensagem-erro" id="erro-cep"></p>
+          </div>
+
+          <div>
+            <label for="cidade">Cidade de saída</label>
+            <input type="text" id="cidade" name="cidade" required autocomplete="address-level2" aria-describedby="erro-cidade">
+            <p class="mensagem-erro" id="erro-cidade"></p>
+          </div>
+
+          <button type="submit" class="btn btn-acao campo-largo">Enviar solicitação</button>
+          <p id="confirmacao" class="confirmacao campo-largo" tabindex="-1" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>&copy; <span id="ano-atual">2026</span> Mirante. Agência fictícia, criada para estudo no Vem Ser DBC.</p>
+      <p>Fotos: <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>. Tempo: <a href="https://open-meteo.com/">Open-Meteo</a>. Endereço: <a href="https://viacep.com.br/">ViaCEP</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
