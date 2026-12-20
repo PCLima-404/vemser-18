@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Tokens do tema: viram classes como bg-surface, text-muted, border-line, text-wine */
+@theme {
+  /* Tema escuro e quente: vinho como cor da marca, ocre e sálvia de apoio */
+  --color-page: #141110;
+  --color-surface: #1c1816;
+  --color-subtle: #26201d;
+  --color-strong: #342b27;
+  --color-line: #3b322e;
+  --color-fg: #efe6dd;
+  --color-muted: #b4a79c;
+
+  --color-wine: #8c2236;
+  --color-wine-dark: #6c1a29;
+
+  /* Blocos de código: um tom abaixo do fundo */
+  --color-code: #0e0b0a;
+  --color-code-fg: #ece3da;
+  --color-code-line: #2c2522;
+
+  /* Cada assunto usa um tom do mesmo rosé-vinho, do mais claro ao mais forte
+     (todos passam de 4.5:1 sobre o fundo) */
+  --color-ts: #f4c3c9;
+  --color-react: #e8919b;
+  --color-next: #d46a7a;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Code", monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 6rem;
+  }
+
+  /* Sem ligaduras no código: ">=" e "=>" aparecem como foram digitados */
+  code,
+  pre {
+    font-variant-ligatures: none;
+  }
+
+  /* No cabeçalho (fundo vinho), o contorno de foco fica branco */
+  header :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  ::selection {
+    background-color: rgb(232 131 143 / 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-react);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
